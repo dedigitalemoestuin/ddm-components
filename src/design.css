@@ -1,0 +1,49 @@
+/*
+  Design choices: what the components look like, made with the values in
+  tokens.css. Projects override these on :root in the project layer.
+*/
+@layer design {
+  :root {
+    color-scheme: light dark;
+
+    /* Page and surfaces */
+    --color-background: light-dark(var(--tailwind-gray-50), var(--tailwind-gray-950));
+    --color-surface: light-dark(var(--tailwind-white), var(--tailwind-gray-900));
+    --color-border: light-dark(var(--tailwind-gray-300), var(--tailwind-gray-700));
+    --color-border-control: var(--tailwind-gray-500); /* inputs: at least 3:1 with the surface */
+    --color-backdrop: rgb(0 0 0 / 0.5); /* behind a dialog */
+
+    /* Text */
+    --color-text: light-dark(var(--tailwind-gray-900), var(--tailwind-gray-100));
+    --color-text-muted: light-dark(var(--tailwind-gray-600), var(--tailwind-gray-400));
+
+    /* Primary: main actions, links, focus and selection */
+    --color-primary: light-dark(var(--tailwind-blue-700), var(--tailwind-blue-300));
+    --color-on-primary: light-dark(var(--tailwind-white), var(--tailwind-blue-950));
+    --color-primary-subtle: color-mix(in oklab, var(--color-primary) 15%, var(--color-surface)); /* follows primary */
+
+    /* Danger: destructive actions and errors */
+    --color-danger: light-dark(var(--tailwind-red-700), var(--tailwind-red-300));
+    --color-on-danger: light-dark(var(--tailwind-white), var(--tailwind-red-950));
+
+    /* Fonts */
+    --font-body: var(--font-sans);
+    --font-heading: var(--font-body);
+    --font-code: var(--font-mono);
+
+    /* Radius */
+    --radius-control: var(--radius-lg); /* buttons, inputs */
+    --radius-surface: var(--radius-lg); /* cards, dialogs */
+
+    /* Shadow */
+    --shadow-overlay: var(--shadow-lg); /* dialogs */
+
+    /* Control heights */
+    --control-sm: var(--space-8);
+    --control-md: var(--space-10);
+    --control-lg: var(--space-12);
+
+    /* Motion */
+    --duration: 120ms;
+  }
+}

@@ -1,0 +1,36 @@
+/*
+  Joins related buttons together.
+
+  <div class="ui-button-group" role="group" aria-label="Text style">
+    <button class="ui-button" type="button">…</button>
+    <button class="ui-button" type="button">…</button>
+  </div>
+*/
+@layer components {
+  .ui-button-group {
+    display: inline-flex;
+    isolation: isolate;
+
+    > :not(:first-child) {
+      margin-inline-start: -1px; /* share one border */
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
+    }
+
+    > :not(:last-child) {
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
+    }
+
+    /* Keep the full border and focus ring above the neighbours */
+    > [aria-pressed="true"] {
+      position: relative;
+      z-index: 1;
+    }
+
+    > :focus-visible {
+      position: relative;
+      z-index: 2;
+    }
+  }
+}

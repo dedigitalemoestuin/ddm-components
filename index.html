@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Components</title>
+  <link rel="stylesheet" href="src/index.css">
+  <style>
+    @layer project {
+      :root:has(#theme-light:checked) { color-scheme: light; }
+      :root:has(#theme-dark:checked) { color-scheme: dark; }
+
+      .demo-page {
+        max-inline-size: 56rem;
+        margin-inline: auto;
+        padding: var(--space-8) var(--space-4) var(--space-12);
+      }
+
+      .demo-header { justify-content: space-between; }
+
+      .demo-theme {
+        padding: 0;
+        border: 0;
+      }
+
+      .demo-example {
+        padding: var(--space-6);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-surface);
+
+        > .label {
+          color: var(--color-text-muted);
+          font-size: var(--text-sm);
+          font-weight: var(--weight-medium);
+        }
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg hidden>
+    <defs>
+      <g id="icon-plus" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></g>
+      <g id="icon-arrow" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g>
+      <g id="icon-close" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></g>
+    </defs>
+  </svg>
+
+  <main class="demo-page ui-stack" data-gap="lg">
+    <header class="demo-header ui-row">
+      <h1>Components</h1>
+      <fieldset class="demo-theme ui-row" aria-label="Theme">
+        <label><input type="radio" name="theme" id="theme-system" checked> System</label>
+        <label><input type="radio" name="theme" id="theme-light"> Light</label>
+        <label><input type="radio" name="theme" id="theme-dark"> Dark</label>
+      </fieldset>
+    </header>
+
+    <section class="ui-stack">
+      <h2>Button <code>.ui-button</code></h2>
+
+      <div class="demo-example ui-stack">
+        <h3 class="label">Variants: <code>data-variant</code></h3>
+        <div class="ui-row">
+          <button class="ui-button" type="button">Default</button>
+          <button class="ui-button" type="button" data-variant="primary">Primary</button>
+          <button class="ui-button" type="button" data-variant="danger">Danger</button>
+          <button class="ui-button" type="button" data-variant="ghost">Ghost</button>
+        </div>
+      </div>
+
+      <div class="demo-example ui-stack">
+        <h3 class="label">Sizes: <code>data-size</code></h3>
+        <div class="ui-row">
+          <button class="ui-button" type="button" data-variant="primary" data-size="sm">Small</button>
+          <button class="ui-button" type="button" data-variant="primary">Medium</button>
+          <button class="ui-button" type="button" data-variant="primary" data-size="lg">Large</button>
+        </div>
+      </div>
+
+      <div class="demo-example ui-stack">
+        <h3 class="label">With icon, and <code>data-icon-only</code></h3>
+        <div class="ui-row">
+          <button class="ui-button" type="button" data-variant="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-plus"/></svg> Add item</button>
+          <button class="ui-button" type="button">Next <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+          <button class="ui-button" type="button" data-icon-only data-size="sm" aria-label="Add"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          <button class="ui-button" type="button" data-icon-only aria-label="Add"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-plus"/></svg></button>
+          <button class="ui-button" type="button" data-icon-only data-variant="ghost" data-size="lg" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-close"/></svg></button>
+        </div>
+      </div>
+
+      <div class="demo-example ui-stack">
+        <h3 class="label">States: disabled, busy, pressed</h3>
+        <div class="ui-row">
+          <button class="ui-button" type="button" disabled>Disabled</button>
+          <button class="ui-button" type="button" data-variant="primary" disabled>Disabled</button>
+          <button class="ui-button" type="button" data-variant="primary" aria-busy="true" aria-disabled="true">Saving…</button>
+          <button class="ui-button" type="button" aria-pressed="true">Pressed</button>
+        </div>
+      </div>
+
+      <div class="demo-example ui-stack">
+        <h3 class="label">As a link: <code>&lt;a&gt;</code></h3>
+        <div class="ui-row">
+          <a class="ui-button" href="#">Link</a>
+          <a class="ui-button" href="#" data-variant="primary">Primary link</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ui-stack">
+      <h2>Button group <code>.ui-button-group</code></h2>
+
+      <div class="demo-example ui-stack">
+        <h3 class="label">Actions, and toggles with <code>aria-pressed</code></h3>
+        <div class="ui-row">
+          <div class="ui-button-group" role="group" aria-label="History">
+            <button class="ui-button" type="button">Undo</button>
+            <button class="ui-button" type="button">Redo</button>
+          </div>
+          <div class="ui-button-group" role="group" aria-label="Text style">
+            <button class="ui-button" type="button" aria-pressed="false" data-js="toggle">Bold</button>
+            <button class="ui-button" type="button" aria-pressed="true" data-js="toggle">Italic</button>
+            <button class="ui-button" type="button" aria-pressed="false" data-js="toggle">Underline</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ui-stack">
+      <h2>Input <code>.ui-input</code></h2>
+
+      <div class="demo-example ui-stack">
+        <h3 class="label">Sizes: <code>data-size</code>, next to buttons of the same size</h3>
+        <div class="ui-row" data-gap="sm">
+          <input class="ui-input" type="search" data-size="sm" placeholder="Small" aria-label="Small search">
+          <button class="ui-button" type="button" data-size="sm">Search</button>
+        </div>
+        <div class="ui-row" data-gap="sm">
+          <input class="ui-input" type="search" placeholder="Medium" aria-label="Medium search">
+          <button class="ui-button" type="button">Search</button>
+        </div>
+        <div class="ui-row" data-gap="sm">
+          <input class="ui-input" type="search" data-size="lg" placeholder="Large" aria-label="Large search">
+          <button class="ui-button" type="button" data-size="lg">Search</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ui-stack">
+      <h2>Field <code>.ui-field</code></h2>
+
+      <div class="demo-example ui-stack">
+        <h3 class="label">Label, help and error, with different controls</h3>
+        <div class="ui-grid" data-gap="lg">
+          <div class="ui-field">
+            <label class="label" for="field-name">Name</label>
+            <input class="ui-input" id="field-name" type="text" aria-describedby="field-name-help">
+            <p class="help" id="field-name-help">As shown on your profile.</p>
+          </div>
+          <div class="ui-field">
+            <label class="label" for="field-email">Email</label>
+            <input class="ui-input" id="field-email" type="email" value="name@" aria-invalid="true" aria-describedby="field-email-error">
+            <p class="error" id="field-email-error">Enter a full email address.</p>
+          </div>
+          <div class="ui-field">
+            <label class="label" for="field-country">Country</label>
+            <select class="ui-input" id="field-country">
+              <option>Netherlands</option>
+              <option>Belgium</option>
+            </select>
+          </div>
+          <div class="ui-field">
+            <label class="label" for="field-message">Message</label>
+            <textarea class="ui-input" id="field-message"></textarea>
+          </div>
+          <div class="ui-field">
+            <label class="label" for="field-disabled">Disabled</label>
+            <input class="ui-input" id="field-disabled" type="text" value="Can't be changed" disabled>
+          </div>
+          <div class="ui-field">
+            <label class="label" for="field-readonly">Read-only</label>
+            <input class="ui-input" id="field-readonly" type="text" value="Can be copied" readonly>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ui-stack">
+      <h2>Card <code>.ui-card</code></h2>
+
+      <div class="demo-example ui-stack">
+        <h3 class="label">With media, default, and <code>data-variant="highlight"</code></h3>
+        <div class="ui-grid">
+          <article class="ui-card">
+            <img class="media" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 90'%3E%3Crect width='160' height='90' fill='%2392BFDB'/%3E%3Ccircle cx='120' cy='26' r='12' fill='%23ECCB60'/%3E%3Cpath d='M0 90 50 38l34 34 18-16 58 34z' fill='%23536907'/%3E%3C/svg%3E">
+            <h4 class="title">With media</h4>
+            <div class="body">The image reaches the edges of the card.</div>
+            <footer class="footer"><button class="ui-button" type="button" data-size="sm">Open</button></footer>
+          </article>
+          <article class="ui-card">
+            <h4 class="title">Default</h4>
+            <div class="body">The footer stays at the bottom, also when the cards next to it are taller.</div>
+            <footer class="footer">
+              <button class="ui-button" type="button" data-variant="primary" data-size="sm">Save</button>
+              <button class="ui-button" type="button" data-variant="ghost" data-size="sm">Cancel</button>
+            </footer>
+          </article>
+          <article class="ui-card" data-variant="highlight">
+            <h4 class="title">Highlight</h4>
+            <div class="body">For the one card that should stand out.</div>
+          </article>
+        </div>
+      </div>
+
+      <div class="demo-example ui-stack">
+        <h3 class="label">Nested: the outer variant doesn't change the inner card</h3>
+        <article class="ui-card" data-variant="highlight">
+          <h4 class="title">Outer card</h4>
+          <div class="body">
+            <article class="ui-card">
+              <h5 class="title">Inner card</h5>
+              <div class="body">Keeps its own colors.</div>
+            </article>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="ui-stack">
+      <h2>Dialog <code>.ui-dialog</code></h2>
+
+      <div class="demo-example ui-stack">
+        <h3 class="label">With a form, a destructive action, and long content</h3>
+        <div class="ui-row">
+          <button class="ui-button" type="button" data-js="dialog-open" data-dialog="dialog-rename">Rename…</button>
+          <button class="ui-button" type="button" data-variant="danger" data-js="dialog-open" data-dialog="dialog-delete">Delete…</button>
+          <button class="ui-button" type="button" data-js="dialog-open" data-dialog="dialog-terms">Terms</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="ui-dialog" id="dialog-rename" aria-labelledby="dialog-rename-title">
+    <header class="header">
+      <h2 class="title" id="dialog-rename-title">Rename project</h2>
+      <button class="ui-button" type="button" data-variant="ghost" data-size="sm" data-icon-only aria-label="Close" data-js="dialog-close"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-close"/></svg></button>
+    </header>
+    <form class="body" id="rename-form" method="dialog">
+      <div class="ui-field">
+        <label class="label" for="rename-name">Name</label>
+        <input class="ui-input" id="rename-name" type="text" required autofocus>
+      </div>
+    </form>
+    <footer class="footer">
+      <button class="ui-button" type="button" data-js="dialog-close">Cancel</button>
+      <button class="ui-button" type="submit" form="rename-form" value="save" data-variant="primary">Save</button>
+    </footer>
+  </dialog>
+
+  <dialog class="ui-dialog" id="dialog-delete" data-size="sm" aria-labelledby="dialog-delete-title">
+    <header class="header">
+      <h2 class="title" id="dialog-delete-title">Delete project?</h2>
+    </header>
+    <div class="body">This can't be undone.</div>
+    <footer class="footer">
+      <button class="ui-button" type="button" data-js="dialog-close" autofocus>Cancel</button>
+      <button class="ui-button" type="button" data-js="dialog-close" value="delete" data-variant="danger">Delete</button>
+    </footer>
+  </dialog>
+
+  <dialog class="ui-dialog" id="dialog-terms" aria-labelledby="dialog-terms-title">
+    <header class="header">
+      <h2 class="title" id="dialog-terms-title">Terms</h2>
+    </header>
+    <div class="body ui-stack" tabindex="0">
+      <p>Example text to make this dialog taller than the screen, so you can see that only the body scrolls while the title and the buttons stay in place.</p>
+      <p>Example text to make this dialog taller than the screen, so you can see that only the body scrolls while the title and the buttons stay in place.</p>
+      <p>Example text to make this dialog taller than the screen, so you can see that only the body scrolls while the title and the buttons stay in place.</p>
+      <p>Example text to make this dialog taller than the screen, so you can see that only the body scrolls while the title and the buttons stay in place.</p>
+      <p>Example text to make this dialog taller than the screen, so you can see that only the body scrolls while the title and the buttons stay in place.</p>
+      <p>Example text to make this dialog taller than the screen, so you can see that only the body scrolls while the title and the buttons stay in place.</p>
+      <p>Example text to make this dialog taller than the screen, so you can see that only the body scrolls while the title and the buttons stay in place.</p>
+      <p>Example text to make this dialog taller than the screen, so you can see that only the body scrolls while the title and the buttons stay in place.</p>
+      <p>Example text to make this dialog taller than the screen, so you can see that only the body scrolls while the title and the buttons stay in place.</p>
+      <p>Example text to make this dialog taller than the screen, so you can see that only the body scrolls while the title and the buttons stay in place.</p>
+      <p>Example text to make this dialog taller than the screen, so you can see that only the body scrolls while the title and the buttons stay in place.</p>
+      <p>Example text to make this dialog taller than the screen, so you can see that only the body scrolls while the title and the buttons stay in place.</p>
+      <p>Example text to make this dialog taller than the screen, so you can see that only the body scrolls while the title and the buttons stay in place.</p>
+      <p>Example text to make this dialog taller than the screen, so you can see that only the body scrolls while the title and the buttons stay in place.</p>
+      <p>Example text to make this dialog taller than the screen, so you can see that only the body scrolls while the title and the buttons stay in place.</p>
+      <p>Example text to make this dialog taller than the screen, so you can see that only the body scrolls while the title and the buttons stay in place.</p>
+    </div>
+    <footer class="footer">
+      <button class="ui-button" type="button" data-variant="primary" data-js="dialog-close">Close</button>
+    </footer>
+  </dialog>
+
+  <script defer src="src/components/dialog/dialog.js"></script>
+
+  <script>
+    // Only for this page: let the example toggles switch.
+    for (const button of document.querySelectorAll('[data-js="toggle"]')) {
+      button.addEventListener('click', () => {
+        button.setAttribute('aria-pressed', button.getAttribute('aria-pressed') !== 'true');
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+/*
+  <input class="ui-input" type="text">
+
+  Works on text-like <input>, <select> and <textarea>.
+  Needs a label: use .ui-field, or aria-label when there is no visible one.
+
+  data-size="sm | lg"    same heights as .ui-button
+
+  aria-invalid="true"    the value has an error
+  disabled, readonly
+*/
+@layer components {
+  .ui-input {
+    --_bg: var(--color-surface);
+    --_border: var(--color-border-control);
+    --_size: var(--control-md);
+    --_padding: var(--space-3);
+
+    min-inline-size: 0;
+    min-block-size: var(--_size);
+    padding: 0 var(--_padding);
+    background: var(--_bg);
+    color: var(--color-text);
+    border: 1px solid var(--_border);
+    border-radius: var(--radius-control);
+    font-size: var(--text-md); /* below 1rem, iOS zooms in on focus */
+    line-height: 1.5;
+
+    &::placeholder {
+      color: var(--color-text-muted);
+      opacity: 1;
+    }
+
+    /* Element types */
+    &:is(textarea) {
+      min-block-size: calc(var(--_size) * 2.5);
+      padding-block: var(--space-2);
+      resize: vertical;
+    }
+
+    /* Options */
+    &[data-size="sm"] {
+      --_size: var(--control-sm);
+      --_padding: var(--space-2);
+    }
+
+    &[data-size="lg"] {
+      --_size: var(--control-lg);
+      --_padding: var(--space-4);
+    }
+
+    /* States */
+    &:read-only:not(select, :disabled) {
+      --_bg: transparent;
+    }
+
+    &[aria-invalid="true"] {
+      --_border: var(--color-danger);
+      box-shadow: inset 0 0 0 1px var(--_border);
+    }
+
+    &:focus-visible {
+      outline-offset: 0;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+}

@@ -1,0 +1,34 @@
+/*
+  A control with its label, help text and error.
+
+  <div class="ui-field">
+    <label class="label" for="email">Email</label>
+    <input class="ui-input" id="email" type="email"
+      aria-describedby="email-help email-error" aria-invalid="true">
+    <p class="help" id="email-help">We only use this to log in.</p>
+    <p class="error" id="email-error">Enter an email address.</p>
+  </div>
+
+  help and error are optional. Only add the error to the HTML while there is
+  one: screen readers read aria-describedby even when its target is hidden.
+*/
+@layer components {
+  .ui-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+
+    > .label {
+      align-self: start;
+      font-weight: var(--weight-medium);
+    }
+
+    > .help,
+    > .error {
+      font-size: var(--text-sm);
+    }
+
+    > .help { color: var(--color-text-muted); }
+    > .error { color: var(--color-danger); }
+  }
+}

@@ -1,0 +1,14 @@
+/* Equal columns, as many as fit. Options: data-gap="sm | lg" */
+@layer layouts {
+  .ui-grid {
+    --_gap: var(--space-4);
+    --_min: 16rem;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--_min), 100%), 1fr));
+    gap: var(--_gap);
+
+    &[data-gap="sm"] { --_gap: var(--space-2); }
+    &[data-gap="lg"] { --_gap: var(--space-8); }
+  }
+}

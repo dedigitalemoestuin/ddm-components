@@ -1,0 +1,131 @@
+/*
+  <button class="ui-button" type="button">Label</button>
+
+  Works on <button> and <a>.
+
+  data-variant="primary | danger | ghost"
+  data-size="sm | lg"
+  data-icon-only         square; the button needs an aria-label
+
+  aria-pressed="true"    toggle that is on
+  aria-busy="true"       shows a spinner in place of the icon
+  disabled               or aria-disabled="true" to keep it focusable
+
+  aria-busy and aria-disabled only change the look: block the action in JS.
+*/
+@layer components {
+  .ui-button {
+    --_bg: var(--color-surface);
+    --_text: var(--color-text);
+    --_border: var(--color-border);
+    --_size: var(--control-md);
+    --_padding: var(--space-4);
+    --_font-size: var(--text-md);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-block-size: var(--_size);
+    padding: 0 var(--_padding);
+    background: var(--_bg);
+    color: var(--_text);
+    border: 1px solid var(--_border);
+    border-radius: var(--radius-control);
+    font-size: var(--_font-size);
+    font-weight: var(--weight-medium);
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--duration);
+
+    > svg {
+      flex: none;
+      inline-size: 1.25em;
+      block-size: 1.25em;
+    }
+
+    /* Variants */
+    &[data-variant="primary"] {
+      --_bg: var(--color-primary);
+      --_text: var(--color-on-primary);
+      --_border: var(--color-primary);
+    }
+
+    &[data-variant="danger"] {
+      --_bg: var(--color-danger);
+      --_text: var(--color-on-danger);
+      --_border: var(--color-danger);
+    }
+
+    &[data-variant="ghost"] {
+      --_bg: transparent;
+      --_border: transparent;
+    }
+
+    /* Options */
+    &[data-size="sm"] {
+      --_size: var(--control-sm);
+      --_padding: var(--space-3);
+      --_font-size: var(--text-sm);
+    }
+
+    &[data-size="lg"] {
+      --_size: var(--control-lg);
+      --_padding: var(--space-6);
+    }
+
+    &[data-icon-only] {
+      --_padding: 0;
+      min-inline-size: var(--_size);
+    }
+
+    /* States */
+    &[aria-pressed="true"] {
+      --_bg: var(--color-primary-subtle);
+      --_text: var(--color-primary);
+      --_border: var(--color-primary);
+    }
+
+    &:disabled,
+    &[aria-disabled="true"] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    &:not(:disabled, [aria-disabled="true"]) {
+      &:hover {
+        background: color-mix(in oklab, var(--_bg), var(--_text) 10%);
+      }
+
+      &:active {
+        background: color-mix(in oklab, var(--_bg), var(--_text) 18%);
+      }
+    }
+
+    &[aria-busy="true"] {
+      > svg { display: none; }
+
+      &::before {
+        content: "";
+        flex: none;
+        inline-size: 1.25em;
+        block-size: 1.25em;
+        border: 2px solid currentColor;
+        border-inline-end-color: transparent;
+        border-radius: 50%;
+        animation: ui-button-spin 800ms linear infinite;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+
+      &[aria-busy="true"]::before { animation-duration: 4s; }
+    }
+  }
+
+  @keyframes ui-button-spin {
+    to { rotate: 1turn; }
+  }
+}

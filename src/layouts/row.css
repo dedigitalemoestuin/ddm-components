@@ -1,0 +1,14 @@
+/* Horizontal spacing, wraps when needed. Options: data-gap="sm | lg" */
+@layer layouts {
+  .ui-row {
+    --_gap: var(--space-4);
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--_gap);
+
+    &[data-gap="sm"] { --_gap: var(--space-2); }
+    &[data-gap="lg"] { --_gap: var(--space-8); }
+  }
+}

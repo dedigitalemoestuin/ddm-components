@@ -1,0 +1,56 @@
+/*
+  <article class="ui-card">
+    <img class="media" src="…" alt="">
+    <h3 class="title">Title</h3>
+    <div class="body">…</div>
+    <footer class="footer">…</footer>
+  </article>
+
+  Every element is optional. media goes first.
+
+  data-variant="highlight"
+*/
+@layer components {
+  .ui-card {
+    --_bg: var(--color-surface);
+    --_border: var(--color-border);
+    --_padding: var(--space-5);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-inline-size: 0;
+    padding: var(--_padding);
+    background: var(--_bg);
+    border: 1px solid var(--_border);
+    border-radius: var(--radius-surface);
+
+    /* Reaches the edges of the card */
+    > .media {
+      inline-size: calc(100% + 2 * var(--_padding));
+      max-inline-size: none;
+      margin: calc(-1 * var(--_padding));
+      margin-block-end: 0;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: calc(var(--radius-surface) - 1px) calc(var(--radius-surface) - 1px) 0 0;
+    }
+
+    > .title { font-size: var(--text-lg); }
+
+    /* At the bottom, also when cards in a row differ in length */
+    > .footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-block-start: auto;
+      padding-block-start: var(--space-1);
+    }
+
+    /* Variants */
+    &[data-variant="highlight"] {
+      --_bg: var(--color-primary-subtle);
+      --_border: var(--color-primary);
+    }
+  }
+}
