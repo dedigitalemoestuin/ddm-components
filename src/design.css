@@ -26,6 +26,10 @@
     --color-danger: light-dark(var(--tailwind-red-700), var(--tailwind-red-300));
     --color-on-danger: light-dark(var(--tailwind-white), var(--tailwind-red-950));
 
+    /* Success: accepting and completing */
+    --color-success: light-dark(var(--tailwind-green-700), var(--tailwind-green-300));
+    --color-on-success: light-dark(var(--tailwind-white), var(--tailwind-green-950));
+
     /* Fonts */
     --font-body: var(--font-sans);
     --font-heading: var(--font-body);

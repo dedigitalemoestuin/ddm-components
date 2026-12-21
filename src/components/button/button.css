@@ -3,7 +3,8 @@
 
   Works on <button> and <a>.
 
-  data-variant="primary | danger | ghost"
+  data-variant="primary | danger | success | ghost"
+  data-tone="primary | danger | success"   text color, only with the ghost variant
   data-size="sm | lg"
   data-icon-only         square; the button needs an aria-label
 
@@ -58,10 +59,21 @@
       --_border: var(--color-danger);
     }
 
+    &[data-variant="success"] {
+      --_bg: var(--color-success);
+      --_text: var(--color-on-success);
+      --_border: var(--color-success);
+    }
+
     &[data-variant="ghost"] {
       --_bg: transparent;
       --_border: transparent;
     }
+
+    /* Tones. :where() keeps the specificity low, so aria-pressed still wins */
+    &:where([data-variant="ghost"])[data-tone="primary"] { --_text: var(--color-primary); }
+    &:where([data-variant="ghost"])[data-tone="danger"] { --_text: var(--color-danger); }
+    &:where([data-variant="ghost"])[data-tone="success"] { --_text: var(--color-success); }
 
     /* Options */
     &[data-size="sm"] {
