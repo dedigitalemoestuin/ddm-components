@@ -2,15 +2,18 @@
   A control with its label, help text and error.
 
   <div class="ui-field">
-    <label class="label" for="email">Email</label>
+    <label class="label" for="email">Email <span class="required" aria-hidden="true">*</span></label>
     <input class="ui-input" id="email" type="email"
       aria-describedby="email-help email-error" aria-invalid="true">
     <p class="help" id="email-help">We only use this to log in.</p>
     <p class="error" id="email-error">Enter an email address.</p>
   </div>
 
-  help and error are optional. Only add the error to the HTML while there is
-  one: screen readers read aria-describedby even when its target is hidden.
+  required, help and error are optional. Only add the error to the HTML while
+  there is one: screen readers read aria-describedby even when its target is
+  hidden.
+
+  Use class="warning" instead of error for a value that is allowed but unlikely.
 */
 @layer components {
   .ui-field {
@@ -23,12 +26,16 @@
       font-weight: var(--weight-medium);
     }
 
+    > .label > .required { color: var(--color-danger); }
+
     > .help,
+    > .warning,
     > .error {
       font-size: var(--text-sm);
     }
 
     > .help { color: var(--color-text-muted); }
+    > .warning { color: var(--color-warning); }
     > .error { color: var(--color-danger); }
   }
 }

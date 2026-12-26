@@ -1,0 +1,54 @@
+/*
+  A question with several .ui-choice answers.
+
+  <fieldset class="ui-choice-group" aria-describedby="floor-help floor-error">
+    <legend class="label">Floor <span class="required" aria-hidden="true">*</span></legend>
+    <p class="help" id="floor-help">Where the front door is.</p>
+    <div class="options">
+      <label class="ui-choice">…</label>
+      <label class="ui-choice">…</label>
+    </div>
+    <p class="error" id="floor-error">Choose a floor.</p>
+  </fieldset>
+
+  required, help and error are optional, see .ui-field. The options form
+  columns when there is room for them.
+
+  data-columns="1"    always one column
+*/
+@layer components {
+  .ui-choice-group {
+    --_min: 16rem;
+
+    /* Not a flex container: browsers keep a legend out of the flex layout */
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+
+    > .label {
+      padding: 0;
+      font-weight: var(--weight-medium);
+    }
+
+    > .label > .required { color: var(--color-danger); }
+
+    > .help,
+    > .error {
+      margin-block-start: var(--space-1);
+      font-size: var(--text-sm);
+    }
+
+    > .help { color: var(--color-text-muted); }
+    > .error { color: var(--color-danger); }
+
+    > .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(var(--_min), 100%), 1fr));
+      column-gap: var(--space-4);
+      margin-block-start: var(--space-1);
+    }
+
+    /* Options */
+    &[data-columns="1"] { --_min: 100%; }
+  }
+}

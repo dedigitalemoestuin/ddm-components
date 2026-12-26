@@ -1,0 +1,43 @@
+/*
+  A radio button or checkbox with its label.
+
+  <label class="ui-choice">
+    <input class="control" type="radio" name="floor" value="1">
+    <span class="label">First floor</span>
+    <span class="help">Counted from the street.</span>
+  </label>
+
+  help is optional. Put choices that belong together in a .ui-choice-group.
+
+  disabled (on the input)
+*/
+@layer components {
+  .ui-choice {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    column-gap: var(--space-3);
+    padding-block: var(--space-1);
+    cursor: pointer;
+
+    > .control {
+      inline-size: 1.25em;
+      block-size: 1.25em;
+      margin-block-start: 0.125em; /* centers on the first line of the label */
+      accent-color: var(--color-primary);
+      cursor: inherit;
+    }
+
+    > .help {
+      grid-column: 2;
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+    }
+
+    /* States */
+    &:has(> .control:disabled) {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+}

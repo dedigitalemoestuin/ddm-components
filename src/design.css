@@ -26,6 +26,9 @@
     --color-danger: light-dark(var(--tailwind-red-700), var(--tailwind-red-300));
     --color-on-danger: light-dark(var(--tailwind-white), var(--tailwind-red-950));
 
+    /* Warning: things to check, that do not stop the user */
+    --color-warning: light-dark(var(--tailwind-amber-700), var(--tailwind-amber-300));
+
     /* Success: accepting and completing */
     --color-success: light-dark(var(--tailwind-green-700), var(--tailwind-green-300));
     --color-on-success: light-dark(var(--tailwind-white), var(--tailwind-green-950));
