@@ -7,6 +7,7 @@ Those projects use different technologies (plain HTML/CSS, Astro, React), so com
 
 ```
 index.html                  page to view all components
+shell.html                  example of a whole page, shown in index.html
 src/index.css               entry point: layer order and imports
 src/tokens.css              raw values
 src/design.css              design choices, made with the tokens
@@ -62,7 +63,7 @@ The component reads private properties. Variants and states change those propert
 
 ## No outer margin
 
-A component never positions itself in its parent. Its root has no outer margin, fixed outer width, `align-self`, `grid-column`, or `position` that moves it. The parent or a layout (`.ui-stack`, `.ui-row`, `.ui-grid`) decides this.
+A component never positions itself in its parent. Its root has no outer margin, fixed outer width, `align-self`, `grid-column`, or `position` that moves it. The parent or a layout (`.ui-stack`, `.ui-row`, `.ui-grid`, `.ui-shell`) decides this.
 
 The exception is a component in the top layer, such as `.ui-dialog`. It has no parent to position it, so it sets its own width and centers itself.
 

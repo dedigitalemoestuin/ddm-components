@@ -8,6 +8,7 @@
 @import url("./layouts/stack.css");
 @import url("./layouts/row.css");
 @import url("./layouts/grid.css");
+@import url("./layouts/shell.css");
 
 @import url("./components/button/button.css");
 @import url("./components/button-group/button-group.css");

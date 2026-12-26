@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shell - Components</title>
+  <link rel="stylesheet" href="src/index.css">
+</head>
+<body class="ui-shell" id="top">
+  <svg hidden>
+    <defs>
+      <g id="icon-close" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></g>
+      <g id="icon-menu" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></g>
+      <g id="icon-home" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></g>
+      <g id="icon-folder" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h6l2 2h10v11H3z"/></g>
+      <g id="icon-user" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></g>
+      <g id="icon-settings" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"/></g>
+    </defs>
+  </svg>
+
+  <div class="topbar">
+    <header class="ui-topbar">
+      <div class="menu"><button class="ui-button" type="button" data-variant="ghost" data-icon-only aria-label="Menu" data-js="dialog-open" data-dialog="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-menu"/></svg></button></div>
+      <a class="title" href="#top">Acme</a>
+      <div class="actions">
+        <button class="ui-button" type="button" data-variant="primary" data-size="sm">New project</button>
+      </div>
+    </header>
+  </div>
+
+  <div class="sidebar">
+    <div class="ui-sidebar">
+      <div class="body">
+        <nav class="ui-nav" aria-label="Main">
+          <ul class="list">
+            <li class="item"><a class="link" href="#top" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-home"/></svg> Home</a></li>
+            <li class="item"><a class="link" href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-folder"/></svg> Projects</a></li>
+            <li class="item"><a class="link" href="#team"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-user"/></svg> Team</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer">
+        <nav class="ui-nav" aria-label="Account">
+          <ul class="list">
+            <li class="item"><a class="link" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-settings"/></svg> Settings</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <main class="content">
+    <div class="ui-stack" data-gap="lg">
+      <h1>Home</h1>
+      <section class="ui-stack" id="projects">
+        <h2>Projects</h2>
+        <p>Example text to make this page taller than the screen, so you can see that the content scrolls while the topbar and the sidebar stay in place.</p>
+        <p>Example text to make this page taller than the screen, so you can see that the content scrolls while the topbar and the sidebar stay in place.</p>
+        <p>Example text to make this page taller than the screen, so you can see that the content scrolls while the topbar and the sidebar stay in place.</p>
+        <p>Example text to make this page taller than the screen, so you can see that the content scrolls while the topbar and the sidebar stay in place.</p>
+        <p>Example text to make this page taller than the screen, so you can see that the content scrolls while the topbar and the sidebar stay in place.</p>
+        <p>Example text to make this page taller than the screen, so you can see that the content scrolls while the topbar and the sidebar stay in place.</p>
+        <p>Example text to make this page taller than the screen, so you can see that the content scrolls while the topbar and the sidebar stay in place.</p>
+        <p>Example text to make this page taller than the screen, so you can see that the content scrolls while the topbar and the sidebar stay in place.</p>
+      </section>
+      <section class="ui-stack" id="team">
+        <h2>Team</h2>
+        <p>Example text to make this page taller than the screen, so you can see that the content scrolls while the topbar and the sidebar stay in place.</p>
+        <p>Example text to make this page taller than the screen, so you can see that the content scrolls while the topbar and the sidebar stay in place.</p>
+        <p>Example text to make this page taller than the screen, so you can see that the content scrolls while the topbar and the sidebar stay in place.</p>
+        <p>Example text to make this page taller than the screen, so you can see that the content scrolls while the topbar and the sidebar stay in place.</p>
+        <p>Example text to make this page taller than the screen, so you can see that the content scrolls while the topbar and the sidebar stay in place.</p>
+        <p>Example text to make this page taller than the screen, so you can see that the content scrolls while the topbar and the sidebar stay in place.</p>
+        <p>Example text to make this page taller than the screen, so you can see that the content scrolls while the topbar and the sidebar stay in place.</p>
+        <p>Example text to make this page taller than the screen, so you can see that the content scrolls while the topbar and the sidebar stay in place.</p>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="ui-sidebar" id="drawer" aria-label="Menu">
+    <div class="header">
+      <a class="title" href="#top" data-js="dialog-close">Acme</a>
+      <button class="ui-button" type="button" data-variant="ghost" data-size="sm" data-icon-only aria-label="Close" data-js="dialog-close"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-close"/></svg></button>
+    </div>
+    <div class="body">
+      <nav class="ui-nav" aria-label="Main">
+        <ul class="list">
+          <li class="item"><a class="link" href="#top" aria-current="page" data-js="dialog-close"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-home"/></svg> Home</a></li>
+          <li class="item"><a class="link" href="#projects" data-js="dialog-close"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-folder"/></svg> Projects</a></li>
+          <li class="item"><a class="link" href="#team" data-js="dialog-close"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-user"/></svg> Team</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer">
+      <nav class="ui-nav" aria-label="Account">
+        <ul class="list">
+          <li class="item"><a class="link" href="#top" data-js="dialog-close"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-settings"/></svg> Settings</a></li>
+        </ul>
+      </nav>
+    </div>
+  </dialog>
+
+  <script defer src="src/components/dialog/dialog.js"></script>
+</body>
+</html>

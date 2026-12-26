@@ -41,6 +41,13 @@
         border-radius: var(--radius-surface);
       }
 
+      .demo-page-frame {
+        inline-size: 100%;
+        block-size: 32rem;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-surface);
+      }
+
       .demo-shell {
         display: grid;
         grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
@@ -389,6 +396,15 @@
         <div class="ui-row">
           <button class="ui-button" type="button" data-js="dialog-open" data-dialog="drawer-main"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-menu"/></svg> Open drawer</button>
         </div>
+      </div>
+    </section>
+
+    <section class="ui-stack" id="shell">
+      <h2>Shell <code>.ui-shell</code></h2>
+
+      <div class="demo-example ui-stack">
+        <h3 class="label">A whole page with a topbar, a sidebar and content. <a href="shell.html">Open the page</a></h3>
+        <iframe class="demo-page-frame" src="shell.html" title="Shell example"></iframe>
       </div>
     </section>
   </main>

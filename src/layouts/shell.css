@@ -1,0 +1,70 @@
+/*
+  A whole page: a topbar, a sidebar and the content.
+
+  <body class="ui-shell">
+    <div class="topbar"><header class="ui-topbar">…</header></div>
+    <div class="sidebar"><div class="ui-sidebar">…</div></div>
+    <main class="content">…</main>
+  </body>
+
+  topbar and sidebar are optional. Both stay in view while the page scrolls.
+
+  On a screen narrower than 48rem the sidebar is hidden. Give the topbar a menu
+  button that opens a drawer with the same links, see sidebar.css.
+
+  The sidebar expects a topbar of one line, as high as .ui-topbar is by default.
+*/
+@layer layouts {
+  .ui-shell {
+    --_sidebar: 16rem;
+    --_topbar: 0px;
+    --_padding: var(--space-6);
+
+    display: grid;
+    grid-template-areas:
+      "topbar topbar"
+      "sidebar content";
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    min-block-size: 100dvh;
+
+    &:has(> .topbar) { --_topbar: var(--space-16); }
+
+    > .topbar {
+      grid-area: topbar;
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+      min-inline-size: 0;
+    }
+
+    /* A grid, so the component inside fills the full height */
+    > .sidebar {
+      grid-area: sidebar;
+      position: sticky;
+      inset-block-start: var(--_topbar);
+      display: grid;
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      inline-size: var(--_sidebar);
+      block-size: calc(100dvh - var(--_topbar));
+    }
+
+    > .content {
+      grid-area: content;
+      min-inline-size: 0;
+      padding: var(--_padding);
+    }
+
+    /* 48rem is --breakpoint-md, where .ui-topbar shows its menu */
+    @media (width < 48rem) {
+      --_padding: var(--space-4);
+
+      > .sidebar { display: none; }
+    }
+  }
+
+  /* Keeps links to a place on the page, and focus, out from under the topbar */
+  :root:has(.ui-shell > .topbar) {
+    scroll-padding-block-start: calc(var(--space-16) + var(--space-4));
+  }
+}
