@@ -1,0 +1,92 @@
+/*
+  A vertical bar with navigation, next to the page content.
+
+  <div class="ui-sidebar">
+    <div class="header"><a class="title" href="/">Name</a></div>
+    <div class="body"><nav class="ui-nav" aria-label="Main">…</nav></div>
+    <div class="footer">…</div>
+  </div>
+
+  header and footer are optional. The body scrolls when the content is too long.
+  The parent decides the width, the height and whether it is sticky.
+
+  On a <dialog> it becomes a drawer, for small screens. Needs dialog.js:
+
+  <button class="ui-button" type="button" data-js="dialog-open" data-dialog="menu">Menu</button>
+  <dialog class="ui-sidebar" id="menu" aria-label="Menu">…</dialog>
+
+  Put a button with data-js="dialog-close" in the header. Links to a place on
+  the same page need data-js="dialog-close" too, or the drawer stays open.
+*/
+@layer components {
+  .ui-sidebar {
+    --_padding: var(--space-3);
+
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    min-block-size: 0;
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 0;
+    border-inline-end: 1px solid var(--color-border);
+
+    > .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      min-block-size: var(--space-16);
+      padding: var(--space-2) var(--_padding);
+    }
+
+    > .header > .title {
+      padding-inline: var(--space-3); /* lines up with the links of .ui-nav */
+      color: inherit;
+      font-size: var(--text-lg);
+      font-weight: var(--weight-bold);
+      line-height: 1.2;
+      text-decoration: none;
+    }
+
+    > .body {
+      flex: 1 1 auto;
+      min-block-size: 0;
+      overflow: auto;
+      padding: var(--_padding);
+    }
+
+    > .footer {
+      padding: var(--_padding);
+      border-block-start: 1px solid var(--color-border);
+    }
+
+    /* Drawer. It has no parent to position it, so it does that itself */
+    &:is(dialog) {
+      margin: 0;
+      inline-size: min(18rem, 100% - var(--space-12));
+      max-inline-size: none;
+      block-size: 100dvh;
+      max-block-size: none;
+      padding: 0;
+      box-shadow: var(--shadow-overlay);
+
+      &:not([open]) { display: none; }
+      &[open] { animation: ui-sidebar-in var(--duration) ease-out; }
+      &::backdrop { background: var(--color-backdrop); }
+
+      @media (prefers-reduced-motion: reduce) {
+        &[open] { animation: none; }
+      }
+    }
+  }
+
+  /* The page behind an open drawer doesn't scroll */
+  :root:has(.ui-sidebar:modal) {
+    overflow: hidden;
+  }
+
+  @keyframes ui-sidebar-in {
+    from { opacity: 0; }
+  }
+}

@@ -1,0 +1,97 @@
+/*
+  A list of links. Use it on its own, or in .ui-sidebar and .ui-topbar.
+
+  <nav class="ui-nav" aria-label="Main">
+    <p class="title" id="nav-work">Work</p>
+    <ul class="list" aria-labelledby="nav-work">
+      <li class="item"><a class="link" href="/" aria-current="page"><svg …></svg> Home</a></li>
+      <li class="item"><a class="link" href="/projects">Projects</a></li>
+    </ul>
+  </nav>
+
+  title and icons are optional. Repeat title and list to make groups.
+  Give each <nav> on a page its own aria-label.
+
+  data-orientation="horizontal"    links next to each other
+
+  aria-current="page"    the link to the current page
+  aria-current="true"    a link to the section the current page is in
+*/
+@layer components {
+  .ui-nav {
+    --_direction: column;
+    --_gap: var(--space-1);
+
+    display: flex;
+    flex-direction: var(--_direction);
+    gap: var(--_gap);
+    min-inline-size: 0;
+
+    > .title {
+      padding-inline: var(--space-3);
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+      font-weight: var(--weight-medium);
+
+      &:not(:first-child) { margin-block-start: var(--space-4); }
+    }
+
+    > .list {
+      display: flex;
+      flex-direction: var(--_direction);
+      flex-wrap: wrap;
+      gap: var(--_gap);
+      padding: 0;
+      list-style: none;
+    }
+
+    > .list > .item > .link {
+      --_bg: transparent;
+      --_text: var(--color-text);
+
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-block-size: var(--control-md);
+      padding: var(--space-1) var(--space-3);
+      background: var(--_bg);
+      color: var(--_text);
+      border-radius: var(--radius-control);
+      font-weight: var(--weight-medium);
+      line-height: 1.2;
+      text-decoration: none;
+      transition: background-color var(--duration);
+
+      > svg {
+        flex: none;
+        inline-size: 1.25em;
+        block-size: 1.25em;
+      }
+
+      /* States */
+      &:is([aria-current="page"], [aria-current="true"]) {
+        --_bg: var(--color-primary-subtle);
+        --_text: var(--color-primary);
+      }
+
+      &:hover {
+        background: color-mix(in oklab, var(--_bg), var(--_text) 10%);
+      }
+
+      &:active {
+        background: color-mix(in oklab, var(--_bg), var(--_text) 18%);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+
+    /* Options */
+    &[data-orientation="horizontal"] {
+      --_direction: row;
+
+      align-items: center;
+    }
+  }
+}

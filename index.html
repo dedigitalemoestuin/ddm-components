@@ -34,6 +34,26 @@
           font-weight: var(--weight-medium);
         }
       }
+
+      .demo-frame {
+        overflow: hidden;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-surface);
+      }
+
+      .demo-shell {
+        display: grid;
+        grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+        grid-template-rows: 26rem;
+
+        > .content { padding: var(--space-6); }
+
+        @media (width < 40rem) {
+          grid-template-columns: minmax(0, 1fr);
+
+          > .content { display: none; }
+        }
+      }
     }
   </style>
 </head>
@@ -43,6 +63,11 @@
       <g id="icon-plus" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></g>
       <g id="icon-arrow" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g>
       <g id="icon-close" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></g>
+      <g id="icon-menu" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></g>
+      <g id="icon-home" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></g>
+      <g id="icon-folder" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h6l2 2h10v11H3z"/></g>
+      <g id="icon-user" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></g>
+      <g id="icon-settings" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"/></g>
     </defs>
   </svg>
 
@@ -298,7 +323,91 @@
         </div>
       </div>
     </section>
+
+    <section class="ui-stack" id="topbar">
+      <h2>Topbar <code>.ui-topbar</code></h2>
+
+      <div class="demo-example ui-stack">
+        <h3 class="label">With <code>.ui-nav</code>. On a narrow screen the menu button replaces the links and opens a drawer</h3>
+        <div class="demo-frame">
+          <header class="ui-topbar">
+            <div class="menu"><button class="ui-button" type="button" data-variant="ghost" data-icon-only aria-label="Menu" data-js="dialog-open" data-dialog="drawer-main"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-menu"/></svg></button></div>
+            <a class="title" href="#topbar">Acme</a>
+            <div class="body">
+              <nav class="ui-nav" data-orientation="horizontal" aria-label="Topbar example">
+                <ul class="list">
+                  <li class="item"><a class="link" href="#topbar" aria-current="page">Home</a></li>
+                  <li class="item"><a class="link" href="#topbar">Projects</a></li>
+                  <li class="item"><a class="link" href="#topbar">Team</a></li>
+                </ul>
+              </nav>
+            </div>
+            <div class="actions">
+              <button class="ui-button" type="button" data-variant="primary" data-size="sm">New project</button>
+            </div>
+          </header>
+        </div>
+      </div>
+    </section>
+
+    <section class="ui-stack" id="sidebar">
+      <h2>Sidebar <code>.ui-sidebar</code></h2>
+
+      <div class="demo-example ui-stack">
+        <h3 class="label">With <code>.ui-nav</code> in groups. The parent sets the width and height</h3>
+        <div class="demo-frame demo-shell">
+          <div class="ui-sidebar">
+            <div class="header"><a class="title" href="#sidebar">Acme</a></div>
+            <div class="body">
+              <nav class="ui-nav" aria-label="Sidebar example">
+                <ul class="list">
+                  <li class="item"><a class="link" href="#sidebar" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-home"/></svg> Home</a></li>
+                  <li class="item"><a class="link" href="#sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-folder"/></svg> Projects</a></li>
+                  <li class="item"><a class="link" href="#sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-user"/></svg> Team</a></li>
+                </ul>
+                <p class="title" id="sidebar-projects">Projects</p>
+                <ul class="list" aria-labelledby="sidebar-projects">
+                  <li class="item"><a class="link" href="#sidebar">Website</a></li>
+                  <li class="item"><a class="link" href="#sidebar">Mobile app</a></li>
+                </ul>
+              </nav>
+            </div>
+            <div class="footer">
+              <nav class="ui-nav" aria-label="Sidebar example, account">
+                <ul class="list">
+                  <li class="item"><a class="link" href="#sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-settings"/></svg> Settings</a></li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+          <div class="content">Page content</div>
+        </div>
+      </div>
+
+      <div class="demo-example ui-stack">
+        <h3 class="label">On a <code>&lt;dialog&gt;</code>: a drawer</h3>
+        <div class="ui-row">
+          <button class="ui-button" type="button" data-js="dialog-open" data-dialog="drawer-main"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-menu"/></svg> Open drawer</button>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <dialog class="ui-sidebar" id="drawer-main" aria-label="Menu">
+    <div class="header">
+      <a class="title" href="#topbar" data-js="dialog-close">Acme</a>
+      <button class="ui-button" type="button" data-variant="ghost" data-size="sm" data-icon-only aria-label="Close" data-js="dialog-close"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-close"/></svg></button>
+    </div>
+    <div class="body">
+      <nav class="ui-nav" aria-label="Drawer example">
+        <ul class="list">
+          <li class="item"><a class="link" href="#topbar" aria-current="page" data-js="dialog-close"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-home"/></svg> Home</a></li>
+          <li class="item"><a class="link" href="#topbar" data-js="dialog-close"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-folder"/></svg> Projects</a></li>
+          <li class="item"><a class="link" href="#topbar" data-js="dialog-close"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-user"/></svg> Team</a></li>
+        </ul>
+      </nav>
+    </div>
+  </dialog>
 
   <dialog class="ui-dialog" id="dialog-rename" aria-labelledby="dialog-rename-title">
     <header class="header">

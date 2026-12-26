@@ -1,0 +1,60 @@
+/*
+  A horizontal bar at the top of the page.
+
+  <header class="ui-topbar">
+    <div class="menu"><button class="ui-button" …>…</button></div>
+    <a class="title" href="/">Name</a>
+    <div class="body">
+      <nav class="ui-nav" data-orientation="horizontal" aria-label="Main">…</nav>
+    </div>
+    <div class="actions">…</div>
+  </header>
+
+  Every element is optional. The parent decides whether it is sticky.
+
+  With a menu, a topbar narrower than 48rem shows the menu instead of the body.
+  Let its button open a drawer with the same links, see sidebar.css.
+  Without a menu, the body always stays visible and wraps.
+*/
+@layer components {
+  .ui-topbar {
+    container-type: inline-size;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-block-size: var(--space-16);
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-surface);
+    color: var(--color-text);
+    border-block-end: 1px solid var(--color-border);
+
+    > .menu { display: none; }
+
+    > .title {
+      color: inherit;
+      font-size: var(--text-lg);
+      font-weight: var(--weight-bold);
+      line-height: 1.2;
+      text-decoration: none;
+    }
+
+    > .body {
+      flex: 0 1 auto;
+      min-inline-size: 0;
+    }
+
+    > .actions {
+      display: flex;
+      flex: none;
+      align-items: center;
+      gap: var(--space-2);
+      margin-inline-start: auto;
+    }
+
+    /* Measures the topbar itself, not the screen. 48rem is --breakpoint-md */
+    @container (width < 48rem) {
+      > .menu { display: block; }
+      > .menu ~ .body { display: none; }
+    }
+  }
+}
